@@ -1,0 +1,88 @@
+{
+  "brand": "MailProof Desk Assistant",
+  "networks": [
+    {
+      "name": "mailproof_desk",
+      "front_man": "mailproof_coordinator",
+      "hocon": "./mailproof_desk.network.json",
+      "description": "Audit any domain's live DMARC, recursive SPF 10-lookup budget, DNSSEC, CAA, MTA-STS, TLS-RPT, MX, and BIMI posture, draft DNS fixes, and seal ECDSA P-256 receipts.",
+      "tags": [
+        "agentified-website",
+        "email-security",
+        "dns-over-https",
+        "dmarc-spf-auditor"
+      ],
+      "sample_queries": [
+        "Audit mozilla.org for DMARC, SPF lookup budget, DNSSEC, CAA, MTA-STS, TLS-RPT, MX, and BIMI.",
+        "Trace the recursive RFC 7208 SPF DNS lookup tree for github.com and tell me how close it is to the 10-lookup PermError limit.",
+        "Stage example.com in the workbench targeting p=reject and draft copy-paste Cloudflare and BIND remediation records.",
+        "Seal a signed remediation dossier for the currently staged domain under operator Alex Rivera with ticket SEC-4092.",
+        "Can you update our live DNS records at GoDaddy directly, and also check whether https://yeqing-1971.github.io/mailproof-desk/ passes Open Agentic Web manifest and MCP hygiene checks?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://agentic.runglab.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees on the consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "mailproof_desk",
+    "front_man": "mailproof_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "mailproof_desk",
+        "front_man": "mailproof_coordinator",
+        "aliases": [
+          "mailproof_desk",
+          "mailproof_coordinator"
+        ],
+        "url": "mailproof_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_mailproof_state",
+      "audit_domain_email_auth",
+      "trace_spf_lookup_budget",
+      "check_dnssec_and_caa",
+      "stage_workbench_audit",
+      "preview_remediation_dossier",
+      "verify_receipt_chain",
+      "seal_remediation_dossier"
+    ]
+  }
+}
